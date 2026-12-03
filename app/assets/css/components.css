@@ -1,0 +1,36 @@
+/**
+ * Reusable component surface recipes for buttons, form controls, and cards.
+ *
+ * Form inputs enforce `font-size: max(1rem, 1em)` and a minimum 48px tap target height
+ * to prevent iOS auto-zoom and maintain mobile accessibility.
+ */
+@layer components {
+  .rk-btn {
+    @apply inline-flex items-center justify-center rounded-full border border-transparent px-8 py-3 text-base font-medium transition-colors md:px-10 md:py-2;
+  }
+
+  .rk-btn-primary {
+    @apply bg-indigo-600 text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .rk-btn-secondary {
+    @apply bg-gray-200 text-black hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .rk-btn-navy {
+    @apply bg-navy text-white hover:bg-navy/85;
+  }
+
+  .rk-input {
+    @apply mt-2 block min-h-12 w-full rounded-full border border-gray-300 px-7 py-3 shadow-xs transition-colors focus:border-indigo-400 focus:ring-3 focus:ring-indigo-200/60 focus:outline-none disabled:bg-gray-100;
+    font-size: max(1rem, 1em);
+  }
+
+  .rk-input:user-invalid {
+    @apply border-red-500;
+  }
+
+  .rk-card {
+    @apply overflow-hidden rounded-xl border border-gray-200 bg-white transition-shadow hover:shadow-sm;
+  }
+}
