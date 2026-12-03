@@ -2,15 +2,15 @@
  * Structural layout styles for the sticky navigation bar and catalog sections.
  */
 @layer components {
-  .rk-header {
-    @apply sticky top-0 z-50 transition-all duration-200;
-  }
+   .rk-header {
+      @apply sticky top-0 z-50 transition-all duration-200;
+   }
 
-  .rk-header--scrolled {
-    @apply backdrop-blur-md shadow-xs;
-  }
+   .rk-header--scrolled {
+      @apply backdrop-blur-md shadow-xs;
+   }
 
-  .rk-section {
-    @apply container mx-auto my-16 px-4 md:px-12;
-  }
+   .rk-section {
+      @apply container mx-auto my-16 px-4 md:px-12;
+   }
 }

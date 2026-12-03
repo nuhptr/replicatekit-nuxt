@@ -1,35 +1,35 @@
 {
-  "name": "replicatekit-nuxt",
-  "version": "2.0.0",
-  "private": true,
-  "type": "module",
-  "engines": {
-    "node": ">=24.0.0"
-  },
-  "scripts": {
-    "build": "nuxt build",
-    "dev": "nuxt dev",
-    "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
-  },
-  "dependencies": {
-    "@pinia/nuxt": "^1.0.3",
-    "@tailwindcss/vite": "^4.3.5",
-    "dompurify": "^3.5.1",
-    "nuxt": "^4.7.1",
-    "pinia": "^4.1.0",
-    "tailwindcss": "^4.3.5",
-    "vue": "^3.5.47",
-    "vue-router": "^5.6.1"
-  },
-  "devDependencies": {
-    "@types/dompurify": "^3.2.0",
-    "prettier": "^3.10.2",
-    "typescript": "5",
-    "vue-tsc": "^3.3.14"
-  }
+   "name": "replicatekit-nuxt",
+   "version": "2.0.0",
+   "private": true,
+   "type": "module",
+   "engines": {
+      "node": ">=24.0.0"
+   },
+   "scripts": {
+      "build": "nuxt build",
+      "dev": "nuxt dev",
+      "generate": "nuxt generate",
+      "preview": "nuxt preview",
+      "postinstall": "nuxt prepare",
+      "typecheck": "nuxt typecheck",
+      "format": "prettier --write .",
+      "format:check": "prettier --check ."
+   },
+   "dependencies": {
+      "@pinia/nuxt": "^1.0.3",
+      "@tailwindcss/vite": "^4.3.5",
+      "dompurify": "^3.5.1",
+      "nuxt": "^4.7.1",
+      "pinia": "^4.1.0",
+      "tailwindcss": "^4.3.5",
+      "vue": "^3.5.47",
+      "vue-router": "^5.6.1"
+   },
+   "devDependencies": {
+      "@types/dompurify": "^3.2.0",
+      "prettier": "^3.10.2",
+      "typescript": "5",
+      "vue-tsc": "^3.3.14"
+   }
 }

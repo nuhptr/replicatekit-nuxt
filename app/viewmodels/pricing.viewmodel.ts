@@ -12,50 +12,50 @@ import { useAuthStore } from "~/stores/auth.store";
  * @param checkoutRepository - Injectable checkout repository (DIP).
  */
 export function usePricingViewModel(
-  checkoutRepository: ICheckoutRepository = createCheckoutRepository(),
+   checkoutRepository: ICheckoutRepository = createCheckoutRepository(),
 ) {
-  const authStore = useAuthStore();
+   const authStore = useAuthStore();
 
-  /** Immutable catalog of subscription plans rendered as pricing cards. */
-  const plans: readonly PricingPlan[] = PRICING_PLANS;
+   /** Immutable catalog of subscription plans rendered as pricing cards. */
+   const plans: readonly PricingPlan[] = PRICING_PLANS;
 
-  /** ID of the plan currently being checked out, or `null` when idle. */
-  const activeCheckoutPlanId = ref<string | null>(null);
+   /** ID of the plan currently being checked out, or `null` when idle. */
+   const activeCheckoutPlanId = ref<string | null>(null);
 
-  /** Human-readable error message shown if checkout fails. */
-  const errorMessage = ref<string | null>(null);
+   /** Human-readable error message shown if checkout fails. */
+   const errorMessage = ref<string | null>(null);
 
-  /**
-   * Initiates subscription checkout for the selected plan.
-   * Redirects unauthenticated visitors to `/login` before calling the API.
-   *
-   * @param plan - The pricing plan chosen by the user.
-   */
-  async function startCheckout(plan: PricingPlan): Promise<void> {
-    errorMessage.value = null;
+   /**
+    * Initiates subscription checkout for the selected plan.
+    * Redirects unauthenticated visitors to `/login` before calling the API.
+    *
+    * @param plan - The pricing plan chosen by the user.
+    */
+   async function startCheckout(plan: PricingPlan): Promise<void> {
+      errorMessage.value = null;
 
-    if (!authStore.isAuthenticated) {
-      await navigateTo("/login");
-      return;
-    }
-
-    activeCheckoutPlanId.value = plan.id;
-    try {
-      const response = await checkoutRepository.createCheckout(plan.priceAmount);
-      if (import.meta.client && response.payment_url) {
-        window.location.href = response.payment_url;
+      if (!authStore.isAuthenticated) {
+         await navigateTo("/login");
+         return;
       }
-    } catch {
-      errorMessage.value = "Unable to start checkout right now. Please sign in again or retry.";
-    } finally {
-      activeCheckoutPlanId.value = null;
-    }
-  }
 
-  return {
-    plans,
-    activeCheckoutPlanId,
-    errorMessage,
-    startCheckout,
-  };
+      activeCheckoutPlanId.value = plan.id;
+      try {
+         const response = await checkoutRepository.createCheckout(plan.priceAmount);
+         if (import.meta.client && response.payment_url) {
+            window.location.href = response.payment_url;
+         }
+      } catch {
+         errorMessage.value = "Unable to start checkout right now. Please sign in again or retry.";
+      } finally {
+         activeCheckoutPlanId.value = null;
+      }
+   }
+
+   return {
+      plans,
+      activeCheckoutPlanId,
+      errorMessage,
+      startCheckout,
+   };
 }

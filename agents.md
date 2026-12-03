@@ -20,8 +20,7 @@ app/
 ├── services/       # Abstractions (contracts.ts) + HTTP, Cookie, Repository, and Sanitizer adapters
 ├── stores/         # Pinia Setup Stores (global SSR-safe auth session)
 ├── viewmodels/     # VM: Reactive presentation state, actions, and DI factories
-├── components/     # V: Pure presentational Vue components (zero hardcoded domain datasets)
-├── layouts/        # Nuxt layout shells
+├── views/          # V: Nuxt layouts (`layouts/`) and pure presentational Vue components (`components/`)
 └── pages/          # Thin file-based route binders wiring ViewModels to Views
 ```
 

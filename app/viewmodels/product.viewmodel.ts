@@ -16,96 +16,96 @@ import { useAuthStore } from "~/stores/auth.store";
  * @param htmlSanitizer - Injectable HTML sanitizer (DIP).
  */
 export function useProductDetailViewModel(
-  productId: MaybeRefOrGetter<string>,
-  catalogRepository: ICatalogRepository = createCatalogRepository(),
-  htmlSanitizer: IHtmlSanitizer = createHtmlSanitizer(),
+   productId: MaybeRefOrGetter<string>,
+   catalogRepository: ICatalogRepository = createCatalogRepository(),
+   htmlSanitizer: IHtmlSanitizer = createHtmlSanitizer(),
 ) {
-  const authStore = useAuthStore();
-  const resolvedId = computed(() => toValue(productId));
+   const authStore = useAuthStore();
+   const resolvedId = computed(() => toValue(productId));
 
-  const { data, status, error } = useAsyncData<ProductItem | null>(
-    () => `product-detail-${resolvedId.value}`,
-    () => catalogRepository.getProductDetail(resolvedId.value),
-    {
-      default: () => null,
-      watch: [resolvedId],
-    },
-  );
+   const { data, status, error } = useAsyncData<ProductItem | null>(
+      () => `product-detail-${resolvedId.value}`,
+      () => catalogRepository.getProductDetail(resolvedId.value),
+      {
+         default: () => null,
+         watch: [resolvedId],
+      },
+   );
 
-  /** Loaded product entity, or `null` when unavailable. */
-  const product = computed(() => data.value);
+   /** Loaded product entity, or `null` when unavailable. */
+   const product = computed(() => data.value);
 
-  /** True while the product payload is being fetched. */
-  const isLoading = computed(() => status.value === "pending");
+   /** True while the product payload is being fetched. */
+   const isLoading = computed(() => status.value === "pending");
 
-  /** Whether the signed-in user can download the design kit directly. */
-  const canDownload = computed(() => authStore.hasActiveSubscription);
+   /** Whether the signed-in user can download the design kit directly. */
+   const canDownload = computed(() => authStore.hasActiveSubscription);
 
-  /** Parsed list of feature strings from the backend's comma-separated `features` field. */
-  const parsedFeatures = computed<readonly string[]>(() => {
-    const raw = product.value?.features;
-    if (!raw) {
-      return [];
-    }
+   /** Parsed list of feature strings from the backend's comma-separated `features` field. */
+   const parsedFeatures = computed<readonly string[]>(() => {
+      const raw = product.value?.features;
+      if (!raw) {
+         return [];
+      }
 
-    return raw
-      .split(",")
-      .map((entry) => entry.trim())
-      .filter(Boolean);
-  });
+      return raw
+         .split(",")
+         .map((entry) => entry.trim())
+         .filter(Boolean);
+   });
 
-  /** Narrowed sidebar data slice adhering to the Interface Segregation Principle (ISP). */
-  const sidebarData = computed<ProductSidebarData | null>(() => {
-    if (!product.value) {
-      return null;
-    }
+   /** Narrowed sidebar data slice adhering to the Interface Segregation Principle (ISP). */
+   const sidebarData = computed<ProductSidebarData | null>(() => {
+      if (!product.value) {
+         return null;
+      }
 
-    return {
-      isFigma: Number(product.value.is_figma) === 1 || product.value.is_figma === true,
-      isSketch: Number(product.value.is_sketch) === 1 || product.value.is_sketch === true,
-      features: parsedFeatures.value,
-      downloadUrl: product.value.file,
-    };
-  });
+      return {
+         isFigma: Number(product.value.is_figma) === 1 || product.value.is_figma === true,
+         isSketch: Number(product.value.is_sketch) === 1 || product.value.is_sketch === true,
+         features: parsedFeatures.value,
+         downloadUrl: product.value.file,
+      };
+   });
 
-  /** Template ref pointing to the description container where sanitized HTML is mounted. */
-  const descriptionContainerRef = ref<HTMLElement | null>(null);
+   /** Template ref pointing to the description container where sanitized HTML is mounted. */
+   const descriptionContainerRef = ref<HTMLElement | null>(null);
 
-  /**
-   * Renders the product's HTML description into `descriptionContainerRef` using
-   * the injected `IHtmlSanitizer` (native Sanitizer API with lazy DOMPurify fallback).
-   */
-  async function syncSanitizedDescription(): Promise<void> {
-    if (!import.meta.client || !descriptionContainerRef.value) {
-      return;
-    }
+   /**
+    * Renders the product's HTML description into `descriptionContainerRef` using
+    * the injected `IHtmlSanitizer` (native Sanitizer API with lazy DOMPurify fallback).
+    */
+   async function syncSanitizedDescription(): Promise<void> {
+      if (!import.meta.client || !descriptionContainerRef.value) {
+         return;
+      }
 
-    await htmlSanitizer.renderSafeHtml(
-      descriptionContainerRef.value,
-      product.value?.description ?? "",
-    );
-  }
+      await htmlSanitizer.renderSafeHtml(
+         descriptionContainerRef.value,
+         product.value?.description ?? "",
+      );
+   }
 
-  watch(
-    [() => product.value?.description, descriptionContainerRef],
-    () => {
+   watch(
+      [() => product.value?.description, descriptionContainerRef],
+      () => {
+         void syncSanitizedDescription();
+      },
+      { flush: "post" },
+   );
+
+   onMounted(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      void authStore.fetchUser();
       void syncSanitizedDescription();
-    },
-    { flush: "post" },
-  );
+   });
 
-  onMounted(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    void authStore.fetchUser();
-    void syncSanitizedDescription();
-  });
-
-  return {
-    product,
-    isLoading,
-    error,
-    canDownload,
-    sidebarData,
-    descriptionContainerRef,
-  };
+   return {
+      product,
+      isLoading,
+      error,
+      canDownload,
+      sidebarData,
+      descriptionContainerRef,
+   };
 }

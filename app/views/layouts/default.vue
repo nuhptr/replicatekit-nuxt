@@ -5,8 +5,8 @@
 </script>
 
 <template>
-  <div class="no-scrollbar min-h-screen bg-white">
-    <LayoutAppHeader />
-    <slot />
-  </div>
+   <div class="no-scrollbar min-h-screen bg-white">
+      <LayoutAppHeader />
+      <slot />
+   </div>
 </template>

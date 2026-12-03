@@ -29,8 +29,9 @@ app/
 ├── services/                 # Contracts (DIP/ISP) + $fetch, Cookie, Repository & Sanitizer adapters
 ├── stores/                   # Pinia Setup Store for authenticated user session
 ├── viewmodels/               # ViewModel: Reactive state, actions, and DI factories
-├── components/               # View: Presentational components (layout, home, catalog, product, auth, pricing)
-├── layouts/                  # Default application shell
+├── views/                    # View: Layouts and presentational UI components
+│   ├── layouts/              # Default application shell
+│   └── components/           # Presentational components (layout, home, catalog, product, auth, pricing)
 └── pages/                    # Thin Nuxt routes wiring ViewModels to Views
 ```
 

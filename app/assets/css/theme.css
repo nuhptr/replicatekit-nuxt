@@ -5,8 +5,8 @@
  * (e.g., `font-sans`, `bg-navy`, `text-navy`).
  */
 @theme {
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --color-navy: #160442;
-  --color-brand-primary: #4f46e5;
-  --color-brand-primary-hover: #4338ca;
+   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+   --color-navy: #160442;
+   --color-brand-primary: #4f46e5;
+   --color-brand-primary-hover: #4338ca;
 }
