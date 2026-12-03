@@ -1,0 +1,17 @@
+# Ignore Markdown files from Prettier formatting
+*.md
+
+# Build & generated directories
+.nuxt
+.output
+.nitro
+.cache
+dist
+node_modules
+
+# Lockfiles
+bun.lock
+bun.lockb
+package-lock.json
+pnpm-lock.yaml
+yarn.lock

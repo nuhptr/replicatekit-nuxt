@@ -1,0 +1,16 @@
+/**
+ * Main stylesheet entry point loaded by `nuxt.config.ts`.
+ *
+ * Imports Tailwind CSS v4 first, then composes modular stylesheets split by responsibility:
+ * 1. `theme.css`      — Design system tokens (`@theme`)
+ * 2. `base.css`       — Global document defaults & focus accessibility
+ * 3. `layout.css`     — Sticky header & structural section containers
+ * 4. `components.css` — Shared buttons, form inputs, and cards
+ * 5. `utilities.css`  — Custom utility helpers (`@utility`)
+ */
+@import "tailwindcss";
+@import "./theme.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./components.css";
+@import "./utilities.css";

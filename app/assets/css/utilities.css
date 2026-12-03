@@ -1,0 +1,13 @@
+/**
+ * Custom Tailwind CSS v4 utilities.
+ *
+ * Uses the native `@utility` directive so `.no-scrollbar` supports variants cleanly.
+ */
+@utility no-scrollbar {
+   -ms-overflow-style: none;
+   scrollbar-width: none;
+
+   &::-webkit-scrollbar {
+      display: none;
+   }
+}
