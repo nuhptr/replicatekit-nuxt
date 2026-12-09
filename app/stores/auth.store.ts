@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+
 import type { AuthTokenPair, UserMenuSummary, UserProfile } from "~/models/auth.model";
 import { createAuthRepository } from "~/services/auth.repository";
 import type { IAuthRepository, ITokenStorage } from "~/services/contracts";
